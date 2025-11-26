@@ -3,7 +3,7 @@ import Categories from "../Categories";
 
 const LeftAside = () => {
   return (
-    <div className="h-full">
+    <div className="min-h-screen">
       <Categories />
     </div>
   );

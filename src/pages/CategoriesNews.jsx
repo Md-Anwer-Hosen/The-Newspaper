@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useLoaderData, useParams } from "react-router-dom";
+import { useLoaderData, useNavigate, useParams } from "react-router-dom";
 import SingleNewsCard from "../components/HomeLayout/SingleNewsCard";
 
 const CategoriesNews = () => {
@@ -22,8 +22,6 @@ const CategoriesNews = () => {
       setData(result);
     }
   }, [news, id]);
-
-  console.log(data);
 
   return (
     <div className="mx-2 ">

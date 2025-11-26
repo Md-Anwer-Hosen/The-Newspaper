@@ -1,7 +1,9 @@
 import React from "react";
+import { Link } from "react-router";
 
 const SingleNewsCard = ({ data }) => {
-  const { title, image_url, details, rating, total_view, author } = data || {};
+  const { title, image_url, details, rating, total_view, author, id } =
+    data || {};
 
   const published = new Date(author?.published_date).toLocaleDateString();
 
@@ -48,12 +50,17 @@ const SingleNewsCard = ({ data }) => {
         </p>
 
         {/* Read More */}
-        <button
-          className="text-red-500 font-semibold mt-2 text-sm"
-          tabIndex={-1}
+
+        <Link
+          className="text-red-500 font-semibold  text-sm hover:underline mt-2  "
+          to={`/news-details/${id}`}
         >
           Read More
-        </button>
+        </Link>
+
+        <div className=" text-base-200">
+          <hr />
+        </div>
 
         {/* Footer (Rating + Views) */}
         <div className="flex justify-between items-center mt-4 text-gray-600">

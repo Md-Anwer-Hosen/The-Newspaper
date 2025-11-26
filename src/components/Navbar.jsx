@@ -1,26 +1,37 @@
-import React from "react";
-import { NavLink } from "react-router";
-import user from "../assets/user.png";
+import React, { useContext } from "react";
+import { Link } from "react-router";
+import userImage from "../assets/user.png";
+import { AuthContext } from "../contexts/AuthContext";
 
 const Navbar = () => {
+  const { user, signOutUser } = useContext(AuthContext);
+
+  const handleLogout = () => {
+    signOutUser()
+      .then((result) => {})
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
   const links = (
     <>
       <li>
         {" "}
-        <NavLink> Home </NavLink>{" "}
+        <Link to={"/"}> Home </Link>{" "}
       </li>
       <li>
         {" "}
-        <NavLink> About </NavLink>{" "}
+        <Link> About </Link>{" "}
       </li>
       <li>
         {" "}
-        <NavLink> Career </NavLink>{" "}
+        <Link> Career </Link>{" "}
       </li>
     </>
   );
   return (
-    <div className="navbar mt-6 ">
+    <div className="navbar ">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -52,8 +63,33 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end gap-3">
-        <img className="h-9" src={user} alt="" />
-        <a className="btn bg-primary text-white">Login</a>
+        <div>{user?.email}</div>
+        <div className=" ">
+          {user ? (
+            <img
+              className="h-10 w-10 rounded-full"
+              src={user.photoURL}
+              alt=""
+            />
+          ) : (
+            <img className="h-10 w-10 rounded-full" src={userImage} alt="" />
+          )}
+        </div>
+
+        {user ? (
+          <button
+            className="btn bg-primary text-white"
+            onClick={() => handleLogout()}
+          >
+            {" "}
+            Logout
+          </button>
+        ) : (
+          <Link to={"/auth/login"} className="btn bg-primary text-white">
+            {" "}
+            Login
+          </Link>
+        )}
       </div>
     </div>
   );
